@@ -24,8 +24,30 @@ document.addEventListener('DOMContentLoaded', () => {
   themeToggleBtn.addEventListener('click', () => {
     const currentTheme = htmlElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    setTheme(newTheme);
-    localStorage.setItem('diya_portfolio_theme', newTheme);
+    const applyTheme = () => {
+      setTheme(newTheme);
+      localStorage.setItem('diya_portfolio_theme', newTheme);
+    };
+
+    // Circular "ink spread" theme transition where supported
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!document.startViewTransition || prefersReduced) {
+      applyTheme();
+      return;
+    }
+
+    const rect = themeToggleBtn.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    const transition = document.startViewTransition(applyTheme);
+    transition.ready.then(() => {
+      htmlElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
   });
 
   function setTheme(theme) {
@@ -139,16 +161,16 @@ document.addEventListener('DOMContentLoaded', () => {
       tech: ['Python', 'Django', 'SQLite', 'HTML5', 'CSS3', 'JavaScript', 'Bootstrap', 'scikit-learn / NLP']
     },
     'project-2': {
-      title: 'LifeLink',
-      category: 'Healthcare / Django Application',
-      description: 'Emergency Hospital Bed & Blood Availability Network designed to solve critical real-time information gaps during medical emergencies.',
+      title: 'EvalPro',
+      category: 'Full Stack Web Application | AI-Assisted Academic Assessment System',
+      description: 'Smart Academic Evaluation & Assessment Management System — a centralized platform for managing syllabi, generating and assigning academic tasks, handling student submissions, and evaluating performance, with Google Gemini AI supporting evaluation, scoring and feedback.',
       architecture: [
-        'Centralized portal for verified hospitals to update available ICU/General bed counts live.',
-        'Blood availability inventory catalog grouped by blood type (A+, B+, O-, etc.).',
-        'Registered donor contact database allowing emergency blood requests.',
-        'Multi-user role management for Hospital Administrators and Public Visitors.'
+        'Subject-wise syllabus upload and management, with academic tasks generated automatically from syllabus content.',
+        'Admin task assignment, with students submitting assignments and project work in ZIP format.',
+        'Google Gemini AI integration for AI-assisted evaluation, automated scoring and feedback — alongside manual evaluation by evaluators.',
+        'Result management and performance tracking, so students can view marks and assessment records are maintained.'
       ],
-      tech: ['Python', 'Django', 'SQLite', 'Bootstrap', 'JavaScript', 'HTML5/CSS3']
+      tech: ['Python', 'Django', 'PostgreSQL', 'Google Gemini AI', 'HTML5', 'CSS3', 'JavaScript', 'Git & GitHub']
     },
     'project-3': {
       title: 'Online Furniture Management System',
@@ -345,35 +367,8 @@ document.addEventListener('DOMContentLoaded', () => {
   sections.forEach(sec => sectionObserver.observe(sec));
 
   /* --------------------------------------------------------------------------
-     9. SCROLL REVEAL ZOOM-IN OBSERVER FOR MAIN CARDS
+     9. SCROLL REVEAL — moved to animations.js
      -------------------------------------------------------------------------- */
-  const revealTargets = document.querySelectorAll('.profile-showcase-card, .info-card, .skill-category-card, .timeline-content, .project-card, .service-card, .career-cta-card, .contact-info-card, .contact-form, .reveal-zoom');
-
-  revealTargets.forEach((el, index) => {
-    el.classList.add('reveal-zoom');
-    // Stagger transition slight delay for grids
-    if (el.classList.contains('skill-category-card') || el.classList.contains('info-card') || el.classList.contains('service-card')) {
-      el.style.transitionDelay = `${(index % 3) * 0.1}s`;
-    }
-  });
-
-  if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -40px 0px'
-    });
-
-    revealTargets.forEach(el => revealObserver.observe(el));
-  } else {
-    revealTargets.forEach(el => el.classList.add('revealed'));
-  }
 
   /* --------------------------------------------------------------------------
      10. CUSTOM ANIMATED CURSOR ENGINE (DATHEON-INSPIRED)

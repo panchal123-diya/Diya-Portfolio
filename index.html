@@ -29,7 +29,19 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Apply saved theme + JS flag before first paint (prevents flash) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('diya_portfolio_theme');
+        if (t) d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -122,7 +134,7 @@
 
           <!-- Micro Detail Chips -->
           <div class="hero-meta-chips">
-            <span class="meta-chip"><i data-lucide="graduation-cap"></i> MSc IT • Semester 3</span>
+            <span class="meta-chip"><i data-lucide="graduation-cap"></i> MSc IT • Semester 4</span>
             <span class="meta-chip"><i data-lucide="map-pin"></i> Ahmedabad, India</span>
             <span class="meta-chip"><i data-lucide="briefcase"></i> Available for Entry-Level Roles</span>
           </div>
@@ -176,7 +188,7 @@
             <div class="showcase-stats-row">
               <div class="stat-box">
                 <span class="stat-num">MSc IT</span>
-                <span class="stat-label">Semester 3</span>
+                <span class="stat-label">Semester 4</span>
               </div>
               <div class="stat-box">
                 <span class="stat-num">3+</span>
@@ -238,6 +250,32 @@
       </div>
     </section>
 
+    <!-- TECH MARQUEE (decorative strip of existing skills) -->
+    <div class="tech-marquee" aria-label="Technologies">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">Python</span>
+          <span class="marquee-item">Django</span>
+          <span class="marquee-item">JavaScript</span>
+          <span class="marquee-item">HTML5 &amp; CSS3</span>
+          <span class="marquee-item">PostgreSQL</span>
+          <span class="marquee-item">MySQL</span>
+          <span class="marquee-item">SQLite</span>
+          <span class="marquee-item">REST APIs</span>
+          <span class="marquee-item">Bootstrap</span>
+          <span class="marquee-item">Git &amp; GitHub</span>
+          <span class="marquee-item">NumPy</span>
+          <span class="marquee-item">scikit-learn</span>
+          <span class="marquee-item">Java</span>
+          <span class="marquee-item">C</span>
+          <span class="marquee-item">ChatGPT</span>
+          <span class="marquee-item">Claude</span>
+          <span class="marquee-item">Gemini</span>
+          <span class="marquee-item">Antigravity</span>
+        </div>
+      </div>
+    </div>
+
     <!-- SECTION 01 / ABOUT -->
     <section id="about" class="about-section section-padding">
       <div class="container">
@@ -249,10 +287,13 @@
         <div class="about-grid">
           <div class="about-text-col">
             <p class="lead-text">
-              I am an <strong>MSc IT student</strong> currently pursuing Semester 3 after completing my <strong>BCA</strong>. As an aspiring software developer, I am passionate about software engineering, web technologies, database management, and structured problem-solving.
+              I am an <strong>MSc IT student</strong> currently pursuing Semester 4 after completing my <strong>BCA</strong>. As an aspiring software developer, I am passionate about software engineering, web technologies, database management, and structured problem-solving.
             </p>
             <p>
               I enjoy transforming ideas into practical, user-centered applications and continuously refining my technical capabilities through project development, algorithm practice, and adopting modern framework standards.
+            </p>
+            <p>
+              I also use modern <strong>AI tools</strong> like ChatGPT, Claude, Gemini and Antigravity in my workflow to plan features, generate and refactor code, debug faster, and build complete projects more efficiently — while still understanding and owning every line I ship.
             </p>
             <p>
               Currently, I am seeking an entry-level software development or IT placement opportunity where I can contribute to real-world projects, learn alongside experienced engineers, and add genuine value to a dynamic software team.
@@ -467,6 +508,58 @@
               </div>
             </div>
           </div>
+
+          <!-- Category 07 (wide) -->
+          <div class="skill-category-card skill-card-wide">
+            <div class="skill-cat-header">
+              <span class="cat-num">07</span>
+              <h3>AI Tools & AI-Assisted Development</h3>
+            </div>
+            <div class="skill-items-list">
+              <div class="skill-item">
+                <div class="skill-badge-icon"><i data-lucide="message-square"></i></div>
+                <div class="skill-info">
+                  <span class="skill-name">ChatGPT</span>
+                  <span class="skill-desc">Problem Solving, Code Explanation & Debugging</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-badge-icon"><i data-lucide="feather"></i></div>
+                <div class="skill-info">
+                  <span class="skill-name">Claude</span>
+                  <span class="skill-desc">Code Generation, Refactoring & Documentation</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-badge-icon"><i data-lucide="gem"></i></div>
+                <div class="skill-info">
+                  <span class="skill-name">Gemini</span>
+                  <span class="skill-desc">Research, Ideation & Learning Support</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-badge-icon"><i data-lucide="rocket"></i></div>
+                <div class="skill-info">
+                  <span class="skill-name">Antigravity</span>
+                  <span class="skill-desc">Agentic AI Coding Environment</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-badge-icon"><i data-lucide="bot"></i></div>
+                <div class="skill-info">
+                  <span class="skill-name">AI-Assisted Building</span>
+                  <span class="skill-desc">Planning, Building & Shipping Projects Faster with AI</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-badge-icon"><i data-lucide="wand-2"></i></div>
+                <div class="skill-info">
+                  <span class="skill-name">Prompt Engineering</span>
+                  <span class="skill-desc">Clear, Structured Prompts for Reliable Output</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -489,9 +582,8 @@
             </div>
             <div class="timeline-content">
               <div class="timeline-badge-wrap">
-                <span class="badge badge-accent">Currently Pursuing — Semester 3</span>
-                <span class="badge badge-score"><i data-lucide="award"></i> Sem 1: 7.48 CGPA</span>
-                <span class="badge badge-score"><i data-lucide="award"></i> Sem 2: 8.20 CGPA</span>
+                <span class="badge badge-accent">Currently Pursuing — Semester 4</span>
+                <span class="badge badge-score"><i data-lucide="award"></i> First Year CGPA: 8.07</span>
               </div>
               <h3 class="timeline-degree">Master of Science in Information Technology (MSc IT)</h3>
               <p class="timeline-institution"><i data-lucide="building"></i> L.J. University</p>
@@ -538,6 +630,86 @@
               <div class="project-info-col">
                 <div class="project-header">
                   <div class="project-num">PROJECT 01</div>
+                  <span class="project-category">Full Stack / AI-Assisted App</span>
+                </div>
+
+                <h3 class="project-title">EvalPro</h3>
+                <p class="project-subtitle">Smart Academic Evaluation & Assessment Management System</p>
+
+                <p class="project-description">
+                  A web-based platform that streamlines the complete student assessment process — from syllabus upload and task generation to submissions and evaluation — with Google Gemini AI assisting in scoring and feedback.
+                </p>
+
+                <div class="project-tech-stack">
+                  <span class="tech-chip">Python</span>
+                  <span class="tech-chip">Django</span>
+                  <span class="tech-chip">PostgreSQL</span>
+                  <span class="tech-chip">Gemini AI</span>
+                  <span class="tech-chip">HTML5</span>
+                  <span class="tech-chip">CSS3</span>
+                  <span class="tech-chip">JavaScript</span>
+                  <span class="tech-chip">Git & GitHub</span>
+                </div>
+
+                <div class="project-features-box">
+                  <span class="features-title"><i data-lucide="check-square"></i> Key Features:</span>
+                  <ul class="features-list">
+                    <li><i data-lucide="check"></i> Syllabus Upload & Automated Task Generation</li>
+                    <li><i data-lucide="check"></i> Task Assignment & ZIP Project Submissions</li>
+                    <li><i data-lucide="check"></i> Gemini AI-Assisted & Manual Evaluation</li>
+                    <li><i data-lucide="check"></i> Scoring, Feedback & Performance Tracking</li>
+                  </ul>
+                </div>
+
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-primary open-modal-btn" data-project="project-2">
+                    <span>View Details</span>
+                    <i data-lucide="external-link"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Interactive Mock Preview Container -->
+              <div class="project-preview-col">
+                <div class="mock-preview-frame">
+                  <div class="mock-header">
+                    <span class="mock-dot red"></span>
+                    <span class="mock-dot yellow"></span>
+                    <span class="mock-dot green"></span>
+                    <span class="mock-title">EvalPro Evaluation Panel</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="lifelink-widgets">
+                      <div class="lifelink-stat">
+                        <i data-lucide="book-open" class="text-accent"></i>
+                        <div>
+                          <strong>Syllabus Uploaded</strong>
+                          <span>Tasks Generated Automatically</span>
+                        </div>
+                      </div>
+                      <div class="lifelink-stat">
+                        <i data-lucide="file-archive" class="text-accent"></i>
+                        <div>
+                          <strong>Submission Received</strong>
+                          <span>project.zip • Ready to Evaluate</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="mock-status-pill">
+                      <i data-lucide="sparkles"></i> Gemini AI: Score & Feedback Generated
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 02 -->
+          <article class="project-card">
+            <div class="project-card-inner">
+              <div class="project-info-col">
+                <div class="project-header">
+                  <div class="project-num">PROJECT 02</div>
                   <span class="project-category">AI / Web Application</span>
                 </div>
                 
@@ -607,83 +779,6 @@
                     </div>
                     <div class="mock-status-pill">
                       <i data-lucide="sparkles"></i> AI Recommendation: Strong Fit
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT 02 -->
-          <article class="project-card">
-            <div class="project-card-inner">
-              <div class="project-info-col">
-                <div class="project-header">
-                  <div class="project-num">PROJECT 02</div>
-                  <span class="project-category">Healthcare / Django App</span>
-                </div>
-                
-                <h3 class="project-title">LifeLink</h3>
-                <p class="project-subtitle">Emergency Hospital Bed & Blood Availability Network</p>
-                
-                <p class="project-description">
-                  A Django-based platform designed to connect hospitals, blood banks, donors, and people requiring emergency medical resources in real-time during critical situations.
-                </p>
-
-                <div class="project-tech-stack">
-                  <span class="tech-chip">Python</span>
-                  <span class="tech-chip">Django</span>
-                  <span class="tech-chip">SQLite</span>
-                  <span class="tech-chip">Bootstrap</span>
-                  <span class="tech-chip">JavaScript</span>
-                </div>
-
-                <div class="project-features-box">
-                  <span class="features-title"><i data-lucide="check-square"></i> Key Features:</span>
-                  <ul class="features-list">
-                    <li><i data-lucide="check"></i> Hospital Resource & Bed Availability Management</li>
-                    <li><i data-lucide="check"></i> Real-time Blood Bank Inventory & Donor Network</li>
-                    <li><i data-lucide="check"></i> Emergency Urgent Requests Portal</li>
-                    <li><i data-lucide="check"></i> Admin & Hospital Representative Dashboard</li>
-                  </ul>
-                </div>
-
-                <div class="project-actions">
-                  <button class="btn btn-sm btn-primary open-modal-btn" data-project="project-2">
-                    <span>View Details</span>
-                    <i data-lucide="external-link"></i>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Interactive Mock Preview Container -->
-              <div class="project-preview-col">
-                <div class="mock-preview-frame">
-                  <div class="mock-header">
-                    <span class="mock-dot red"></span>
-                    <span class="mock-dot yellow"></span>
-                    <span class="mock-dot green"></span>
-                    <span class="mock-title">LifeLink Live Monitor</span>
-                  </div>
-                  <div class="mock-body">
-                    <div class="lifelink-widgets">
-                      <div class="lifelink-stat">
-                        <i data-lucide="activity" class="text-accent"></i>
-                        <div>
-                          <strong>24 ICU Beds</strong>
-                          <span>Available in Network</span>
-                        </div>
-                      </div>
-                      <div class="lifelink-stat">
-                        <i data-lucide="droplet" class="text-danger"></i>
-                        <div>
-                          <strong>O+ Blood Units</strong>
-                          <span>In Stock • Ready</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="mock-alert-box">
-                      <i data-lucide="shield-alert"></i> Emergency Dispatch Sync Active
                     </div>
                   </div>
                 </div>
@@ -811,6 +906,16 @@
             <h3 class="service-title">AI / ML Projects</h3>
             <p class="service-desc">
               Exploring machine learning algorithms, NLP fundamentals, and numerical analysis tools like NumPy and scikit-learn through practical implementation.
+            </p>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="service-card">
+            <div class="service-icon"><i data-lucide="bot"></i></div>
+            <span class="service-num">05</span>
+            <h3 class="service-title">AI-Assisted Development</h3>
+            <p class="service-desc">
+              Using AI tools like ChatGPT, Claude, Gemini and Antigravity to plan, build, debug and ship quality projects faster — with full understanding of the code.
             </p>
           </div>
         </div>
@@ -1004,6 +1109,7 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="animations.js"></script>
   <script>
     // Initialize Lucide Icons after DOM load
     lucide.createIcons();
